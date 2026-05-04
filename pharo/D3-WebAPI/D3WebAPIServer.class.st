@@ -4,8 +4,8 @@ I am a REST HTTP server that implements the D3 web API.
 Class {
 	#name : 'D3WebAPIServer',
 	#superclass : 'Object',
-	#classInstVars : [
-		'instance'
+	#instVars : [
+		'server'
 	],
 	#category : 'D3-WebAPI',
 	#package : 'D3-WebAPI'
@@ -18,14 +18,48 @@ D3WebAPIServer class >> defaultPort [
 ]
 
 { #category : 'start-stop' }
-D3WebAPIServer class >> stop [
+D3WebAPIServer class >> start [
 
 	<script>
-	instance ifNil: [
-			self error: 'No instance of the D3 Web API is running. Use '
-				, (self class >> #start) name.
-			^ self ].
+	^ self startOn: self defaultPort
+]
 
-	instance stop.
-	instance := nil
+{ #category : 'start-stop' }
+D3WebAPIServer class >> startOn: aPort [
+
+	<script>
+	^ self new
+		  start: aPort;
+		  yourself
+]
+
+{ #category : 'start-stop' }
+D3WebAPIServer class >> stopAll [
+
+	<script>
+	self allInstancesDo: #stop
+]
+
+{ #category : 'testing' }
+D3WebAPIServer >> isRunning [
+	^server isRunning
+]
+
+{ #category : 'accessing' }
+D3WebAPIServer >> port [
+	^server port
+]
+
+{ #category : 'start-stop' }
+D3WebAPIServer >> start: aPort [
+
+	server := ZnServer on: aPort.
+	server delegate: self.
+	server start
+]
+
+{ #category : 'start-stop' }
+D3WebAPIServer >> stop [
+
+	server stop
 ]
