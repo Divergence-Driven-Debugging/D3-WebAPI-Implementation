@@ -42,6 +42,11 @@ D3WebAPIServer class >> stopAll [
 ]
 
 { #category : 'testing' }
+D3WebAPIServer >> isListening [
+	^server isListening 
+]
+
+{ #category : 'testing' }
 D3WebAPIServer >> isRunning [
 	^server isRunning
 ]
