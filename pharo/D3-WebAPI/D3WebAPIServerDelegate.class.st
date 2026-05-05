@@ -10,3 +10,10 @@ Class {
 	#category : 'D3-WebAPI',
 	#package : 'D3-WebAPI'
 }
+
+{ #category : 'initialization' }
+D3WebAPIServerDelegate >> initialize [
+
+	self flag: 'Erasing mapping from super class'.
+	self map: 'index' to: #handleRequest:
+]
