@@ -5,7 +5,8 @@ Class {
 	#name : 'D3WebAPIServer',
 	#superclass : 'Object',
 	#instVars : [
-		'server'
+		'server',
+		'delegate'
 	],
 	#category : 'D3-WebAPI',
 	#package : 'D3-WebAPI'
@@ -54,7 +55,7 @@ D3WebAPIServer >> port [
 D3WebAPIServer >> start: aPort [
 
 	server := ZnServer on: aPort.
-	server delegate: self.
+	server delegate: D3WebAPIServerDelegate new.
 	server start
 ]
 
