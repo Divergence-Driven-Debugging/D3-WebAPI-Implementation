@@ -1,3 +1,8 @@
+"
+The D3DebugConfiguration configures a debug session providing a program to debug:
+	- `origin`		<String> 		a git url for a working version of the program
+	- `modified`		<String>		a git url for a non-working version of the program
+"
 Class {
 	#name : 'D3DebugConfiguration',
 	#superclass : 'Object',
