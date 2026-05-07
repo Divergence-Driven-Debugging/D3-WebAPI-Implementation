@@ -1,15 +1,73 @@
 Class {
 	#name : 'D3WebAPIServerTest',
 	#superclass : 'TestCase',
-	#category : 'D3-WebAPI-Tests',
-	#package : 'D3-WebAPI-Tests'
+	#instVars : [
+		'client'
+	],
+	#category : 'D3-WebAPI-Tests-tests',
+	#package : 'D3-WebAPI-Tests',
+	#tag : 'tests'
 }
+
+{ #category : 'helpers' }
+D3WebAPIServerTest >> createClient [
+
+	client := ZnClient new
+		          systemPolicy;
+		          beOneShot;
+		          host: 'localhost';
+		          port: 1312;
+		          accept: ZnMimeType applicationJson;
+		          http;
+		          contentReader: [ :entity | entity ];
+		          ifFail: [ :exception |
+			          self inform: 'I am sorry: ' , exception printString ]
+]
+
+{ #category : 'data examples' }
+D3WebAPIServerTest >> debugExample [
+
+	^ D3DebugConfiguration new
+		  origin: 'o';
+		  modified: 'm';
+		  yourself
+]
+
+{ #category : 'data examples' }
+D3WebAPIServerTest >> jsonDebugExample [
+
+	^ JacksonWriter serialize: self debugExample
+]
 
 { #category : 'running' }
 D3WebAPIServerTest >> setUp [
 
 	super setUp.
-	D3WebAPIServer stopAll
+	D3WebAPIServer stopAll.
+	self createClient
+]
+
+{ #category : 'running' }
+D3WebAPIServerTest >> tearDown [
+
+	D3WebAPIServer stopAll.
+	super tearDown
+]
+
+{ #category : 'tests' }
+D3WebAPIServerTest >> testDebugRoute [
+
+	| server debugger  result |
+	server := D3WebAPIServer start.
+	server debugger: (debugger := D3WebAPIExampleDebugger new).
+
+	client put: 'debug' contents: self jsonDebugExample.
+	self assert: client response statusLine equals: ZnStatusLine ok.
+
+	result := debugger result.
+	self assert: result class identicalTo: self debugExample class.
+	self assert: result origin equals: self debugExample origin.
+	self assert: result modified equals: self debugExample modified
 ]
 
 { #category : 'tests' }
