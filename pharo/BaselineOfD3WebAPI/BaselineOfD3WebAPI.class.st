@@ -17,5 +17,11 @@ BaselineOfD3WebAPI >> baseline: spec [
 
 			spec package: 'D3-WebAPI' with: [
 					spec repository:
-						'github://Divergence-Driven-Debugging/D3-WebAPI-Implementation:main/pharo' ] ]
+						'github://Divergence-Driven-Debugging/D3-WebAPI-Implementation:main/pharo' ].
+
+			spec package: 'D3-WebAPI-Tests' with: [
+					spec
+						requires: 'D3-WebAPI';
+						repository:
+							'github://Divergence-Driven-Debugging/D3-WebAPI-Implementation:main/pharo' ] ]
 ]
