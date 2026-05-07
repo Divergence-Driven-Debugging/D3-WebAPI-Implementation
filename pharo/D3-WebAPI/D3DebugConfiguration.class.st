@@ -6,6 +6,8 @@ The D3DebugConfiguration configures a debug session providing a program to debug
 Class {
 	#name : 'D3DebugConfiguration',
 	#superclass : 'Object',
+	#traits : 'D3TDataObject',
+	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
 		'origin',
 		'modified'
@@ -37,11 +39,4 @@ D3DebugConfiguration >> origin [
 D3DebugConfiguration >> origin: anObject [
 
 	origin := anObject
-]
-
-{ #category : 'as yet unclassified' }
-D3DebugConfiguration >> readFromDictionary: aDictionary [
-
-	self class instVarNames do: [ :ivn |
-		self perform: ivn asSymbol asMutator with: (aDictionary at: ivn) ]
 ]

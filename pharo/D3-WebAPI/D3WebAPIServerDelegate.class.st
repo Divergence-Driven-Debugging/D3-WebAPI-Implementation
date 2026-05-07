@@ -21,12 +21,9 @@ D3WebAPIServerDelegate >> d3DebuggerBackEnd: anObject [
 { #category : 'responses' }
 D3WebAPIServerDelegate >> debug: request [
 
-	| dataDict dataObject |
-	dataDict := STON fromString: request contents.
-
-	dataObject := (Smalltalk at: (dataDict at: '@type') asSymbol) new.
-	dataObject readFromDictionary: dataDict.
-	d3DebuggerBackEnd debugConfiguration: dataObject.
+	| debugConfiguration  |
+	debugConfiguration := D3DataObjectReaderWriter fromJSON: request contents.
+	d3DebuggerBackEnd debugConfiguration: debugConfiguration.
 
 	^ ZnResponse ok: (ZnEntity json: request contents)
 ]
