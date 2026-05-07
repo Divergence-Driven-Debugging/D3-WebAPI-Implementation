@@ -11,9 +11,27 @@ Class {
 	#package : 'D3-WebAPI'
 }
 
+{ #category : 'accessing' }
+D3WebAPIServerDelegate >> d3DebuggerBackEnd: anObject [
+
+	d3DebuggerBackEnd := anObject
+]
+
+{ #category : 'responses' }
+D3WebAPIServerDelegate >> debug: request [
+
+	| dataDict dataObject |
+	dataDict := STON fromString: request contents.
+
+	dataObject := (Smalltalk at: (dataDict at: '@type') asSymbol) new.
+	dataObject readFromDictionary: dataDict.
+	d3DebuggerBackEnd debugConfiguration: dataObject.
+
+	^ ZnResponse ok: (ZnEntity json: request contents)
+]
+
 { #category : 'initialization' }
 D3WebAPIServerDelegate >> initialize [
 
-	self flag: 'Erasing mapping from super class'.
-	self map: 'index' to: #handleRequest:
+	self map: 'debug' to: #debug:
 ]

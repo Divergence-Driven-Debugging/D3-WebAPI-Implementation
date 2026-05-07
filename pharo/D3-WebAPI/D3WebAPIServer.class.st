@@ -41,6 +41,11 @@ D3WebAPIServer class >> stopAll [
 	self allInstancesDo: #stop
 ]
 
+{ #category : 'accessing' }
+D3WebAPIServer >> debugger: aDebugger [
+	server delegate d3DebuggerBackEnd: aDebugger 
+]
+
 { #category : 'testing' }
 D3WebAPIServer >> isListening [
 	^server isListening 
