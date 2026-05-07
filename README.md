@@ -10,7 +10,7 @@ Put baseline here.
 
 | Resource | POST | GET | PUT | DELETE |
 | -------- | ---- | --- | --- | ------ |
-|/debug    |Error | Error | Starts a differential debugging session    |  Error      |
+|/debug    |Starts a differential debugging session  | Error | Error   |  Error      |
 |          |      |     |     |        |
 |          |      |     |     |        |
 
