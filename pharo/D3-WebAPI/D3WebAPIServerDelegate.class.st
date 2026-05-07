@@ -7,8 +7,9 @@ Class {
 	#instVars : [
 		'd3DebuggerBackEnd'
 	],
-	#category : 'D3-WebAPI',
-	#package : 'D3-WebAPI'
+	#category : 'D3-WebAPI-server',
+	#package : 'D3-WebAPI',
+	#tag : 'server'
 }
 
 { #category : 'accessing' }

@@ -10,8 +10,9 @@ Class {
 		'origin',
 		'modified'
 	],
-	#category : 'D3-WebAPI',
-	#package : 'D3-WebAPI'
+	#category : 'D3-WebAPI-data-model',
+	#package : 'D3-WebAPI',
+	#tag : 'data-model'
 }
 
 { #category : 'accessing' }

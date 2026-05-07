@@ -8,8 +8,9 @@ Class {
 		'server',
 		'delegate'
 	],
-	#category : 'D3-WebAPI',
-	#package : 'D3-WebAPI'
+	#category : 'D3-WebAPI-server',
+	#package : 'D3-WebAPI',
+	#tag : 'server'
 }
 
 { #category : 'configuration' }
