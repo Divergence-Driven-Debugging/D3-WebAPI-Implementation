@@ -20,5 +20,5 @@ Put baseline here.
 > 
 > **HTTP** http:<area>//localhost:port/debug
 > 
-> **JSON** {"@type":"D3DebugConfiguration", "origin":"o", "modified":"m"}
+> **JSON** {"@type":"D3DebugConfiguration", "origin":"..git url..", "modified":"..git url.."}
 
