@@ -2,7 +2,9 @@ Class {
 	#name : 'D3WebAPIServerTest',
 	#superclass : 'TestCase',
 	#instVars : [
-		'client'
+		'client',
+		'server',
+		'debugger'
 	],
 	#category : 'D3-WebAPI-Tests-tests',
 	#package : 'D3-WebAPI-Tests',
@@ -22,6 +24,13 @@ D3WebAPIServerTest >> createClient [
 		          contentReader: [ :entity | entity ];
 		          ifFail: [ :exception |
 			          self inform: 'I am sorry: ' , exception printString ]
+]
+
+{ #category : 'helpers' }
+D3WebAPIServerTest >> createServer [
+
+	server := D3WebAPIServer start.
+	server debugger: (debugger := D3WebAPIExampleDebugger new)
 ]
 
 { #category : 'data examples' }
@@ -44,37 +53,34 @@ D3WebAPIServerTest >> setUp [
 
 	super setUp.
 	D3WebAPIServer stopAll.
-	self createClient
+	self createClient.
+	self createServer
 ]
 
 { #category : 'running' }
 D3WebAPIServerTest >> tearDown [
 
 	D3WebAPIServer stopAll.
+	server := nil.
+	debugger := nil.
 	super tearDown
 ]
 
 { #category : 'tests' }
 D3WebAPIServerTest >> testDebugRoute [
 
-	| server debugger  result |
-	server := D3WebAPIServer start.
-	server debugger: (debugger := D3WebAPIExampleDebugger new).
 
 	client put: 'debug' contents: self jsonDebugExample.
+	
 	self assert: client response statusLine equals: ZnStatusLine ok.
-
-	result := debugger result.
-	self assert: result class identicalTo: self debugExample class.
-	self assert: result origin equals: self debugExample origin.
-	self assert: result modified equals: self debugExample modified
+	self assert: debugger result class identicalTo: self debugExample class.
+	self assert: debugger result origin equals: self debugExample origin.
+	self assert: debugger result modified equals: self debugExample modified
 ]
 
 { #category : 'tests' }
 D3WebAPIServerTest >> testDefaultDelegate [
 
-	| server |
-	server := D3WebAPIServer start.
 	self
 		assert: server delegate class
 		identicalTo: D3WebAPIServerDelegate
@@ -83,7 +89,6 @@ D3WebAPIServerTest >> testDefaultDelegate [
 { #category : 'tests' }
 D3WebAPIServerTest >> testStartOn [
 
-	| server |
 	server := D3WebAPIServer startOn: 1313.
 	self assert: server isRunning.
 	self assert: server isListening.
@@ -93,8 +98,6 @@ D3WebAPIServerTest >> testStartOn [
 { #category : 'tests' }
 D3WebAPIServerTest >> testStartStop [
 
-	| server |
-	server := D3WebAPIServer start.
 	self assert: server isRunning.
 	server stop.
 	self deny: server isRunning
