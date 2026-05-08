@@ -5,7 +5,10 @@ Class {
 	#name : 'D3WebAPIServerDelegate',
 	#superclass : 'ZnDefaultServerDelegate',
 	#instVars : [
-		'd3DebuggerBackEnd'
+		'd3DebuggerBackEnd',
+		'postResources',
+		'getResources',
+		'methodMap'
 	],
 	#category : 'D3-WebAPI-server',
 	#package : 'D3-WebAPI',
@@ -18,7 +21,7 @@ D3WebAPIServerDelegate >> d3DebuggerBackEnd: anObject [
 	d3DebuggerBackEnd := anObject
 ]
 
-{ #category : 'responses' }
+{ #category : 'routes' }
 D3WebAPIServerDelegate >> debug: request [
 
 	| debugConfiguration  |
@@ -28,7 +31,7 @@ D3WebAPIServerDelegate >> debug: request [
 	^ ZnResponse ok: (ZnEntity json: request contents)
 ]
 
-{ #category : 'responses' }
+{ #category : 'routes' }
 D3WebAPIServerDelegate >> divergences: request [
 
 	| divergenceFilter |
@@ -39,9 +42,51 @@ D3WebAPIServerDelegate >> divergences: request [
 	^ ZnResponse ok: (ZnEntity json: request contents)
 ]
 
+{ #category : 'resources' }
+D3WebAPIServerDelegate >> getResources [
+
+	^ getResources ifNil: [
+		  getResources := { ('divergences' -> #divergences:) } asDictionary ]
+]
+
+{ #category : 'public' }
+D3WebAPIServerDelegate >> handleRequest: request [
+
+	| prefix prefixHandler |
+	prefix := request uri isSlash
+		          ifTrue: [ prefixMap at: '/' ifAbsent: [ nil ] ]
+		          ifFalse: [ request uri firstPathSegment ].
+
+	prefixHandler := (self methodMap at: request method)
+		                 at: prefix
+		                 ifAbsent: [ ZnResponse badRequest: request uri ].
+request inspect.
+	^ prefixHandler isSymbol
+		  ifTrue: [ self perform: prefixHandler with: request ]
+		  ifFalse: [ prefixHandler value: request ]
+]
+
 { #category : 'initialization' }
 D3WebAPIServerDelegate >> initialize [
 
-	self map: 'debug' to: #debug:.
-	self map: 'divergences' to: #divergences:
+	self getResources keysAndValuesDo: [ :route :selector |
+		self map: route to: selector ].
+	self postResources keysAndValuesDo: [ :route :selector |
+		self map: route to: selector ]
+]
+
+{ #category : 'resources' }
+D3WebAPIServerDelegate >> methodMap [
+
+	^ methodMap ifNil: [
+			  methodMap := {
+				               (#POST -> self postResources).
+				               (#GET -> self getResources) } asDictionary ]
+]
+
+{ #category : 'resources' }
+D3WebAPIServerDelegate >> postResources [
+
+	^ postResources ifNil: [
+		  postResources := { ('debug' -> #debug:) } asDictionary ]
 ]

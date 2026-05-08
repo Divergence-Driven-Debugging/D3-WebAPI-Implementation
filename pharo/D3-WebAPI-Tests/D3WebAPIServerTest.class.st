@@ -83,13 +83,16 @@ D3WebAPIServerTest >> tearDown [
 { #category : 'tests' }
 D3WebAPIServerTest >> testDebugRoute [
 
+	client post: 'debug' contents: self jsonDebugExample.
 
-	client put: 'debug' contents: self jsonDebugExample.
-	
 	self assert: client response statusLine equals: ZnStatusLine ok.
-	self assert: debugger result class identicalTo: self debugExample class.
+	self
+		assert: debugger result class
+		identicalTo: self debugExample class.
 	self assert: debugger result origin equals: self debugExample origin.
-	self assert: debugger result modified equals: self debugExample modified
+	self
+		assert: debugger result modified
+		equals: self debugExample modified
 ]
 
 { #category : 'tests' }
@@ -103,11 +106,12 @@ D3WebAPIServerTest >> testDefaultDelegate [
 { #category : 'tests' }
 D3WebAPIServerTest >> testDivergencesRoute [
 
+	client get: 'divergences'; contents: self jsonDivergenceExample.
 
-	client put: 'divergences' contents: self jsonDivergenceExample.
-	
 	self assert: client response statusLine equals: ZnStatusLine ok.
-	self assert: debugger result class identicalTo: self divergenceExample class.
+	self
+		assert: debugger result class
+		identicalTo: self divergenceExample class.
 	self assert: debugger result type equals: self divergenceExample type
 ]
 
