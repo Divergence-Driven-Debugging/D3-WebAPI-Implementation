@@ -43,9 +43,23 @@ D3WebAPIServerTest >> debugExample [
 ]
 
 { #category : 'data examples' }
+D3WebAPIServerTest >> divergenceExample [
+
+	^ D3DivergenceFilter new
+		  type: 'flow';
+		  yourself
+]
+
+{ #category : 'data examples' }
 D3WebAPIServerTest >> jsonDebugExample [
 
 	^ JacksonWriter serialize: self debugExample
+]
+
+{ #category : 'data examples' }
+D3WebAPIServerTest >> jsonDivergenceExample [
+
+	^ JacksonWriter serialize: self divergenceExample
 ]
 
 { #category : 'running' }
@@ -84,6 +98,17 @@ D3WebAPIServerTest >> testDefaultDelegate [
 	self
 		assert: server delegate class
 		identicalTo: D3WebAPIServerDelegate
+]
+
+{ #category : 'tests' }
+D3WebAPIServerTest >> testDivergencesRoute [
+
+
+	client put: 'divergences' contents: self jsonDivergenceExample.
+	
+	self assert: client response statusLine equals: ZnStatusLine ok.
+	self assert: debugger result class identicalTo: self divergenceExample class.
+	self assert: debugger result type equals: self divergenceExample type
 ]
 
 { #category : 'tests' }
