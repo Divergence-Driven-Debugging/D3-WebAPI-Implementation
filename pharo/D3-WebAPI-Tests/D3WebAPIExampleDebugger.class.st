@@ -1,6 +1,8 @@
 Class {
 	#name : 'D3WebAPIExampleDebugger',
 	#superclass : 'Object',
+	#traits : 'D3TDebugger',
+	#classTraits : 'D3TDebugger classTrait',
 	#instVars : [
 		'result'
 	],
@@ -9,10 +11,16 @@ Class {
 	#tag : 'helpers'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'api' }
 D3WebAPIExampleDebugger >> debugConfiguration: aD3DebugConfiguration [
 
 	result := aD3DebugConfiguration
+]
+
+{ #category : 'api' }
+D3WebAPIExampleDebugger >> requestDivergences: aD3DivergenceFilter [
+
+	result := aD3DivergenceFilter 
 ]
 
 { #category : 'accessing' }
