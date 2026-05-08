@@ -28,8 +28,20 @@ D3WebAPIServerDelegate >> debug: request [
 	^ ZnResponse ok: (ZnEntity json: request contents)
 ]
 
+{ #category : 'responses' }
+D3WebAPIServerDelegate >> divergences: request [
+
+	| divergenceFilter |
+	divergenceFilter := D3DataObjectReaderWriter fromJSON:
+		                    request contents.
+	d3DebuggerBackEnd requestDivergences: divergenceFilter.
+
+	^ ZnResponse ok: (ZnEntity json: request contents)
+]
+
 { #category : 'initialization' }
 D3WebAPIServerDelegate >> initialize [
 
-	self map: 'debug' to: #debug:
+	self map: 'debug' to: #debug:.
+	self map: 'divergences' to: #divergences:
 ]
