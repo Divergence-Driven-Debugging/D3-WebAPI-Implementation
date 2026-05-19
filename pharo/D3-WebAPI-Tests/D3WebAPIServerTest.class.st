@@ -107,12 +107,30 @@ D3WebAPIServerTest >> testDefaultDelegate [
 D3WebAPIServerTest >> testDivergencesRoute [
 
 	client get: 'divergences/flow'.
-
 	self assert: client response statusLine equals: ZnStatusLine ok.
 	self
 		assert: debugger result class
 		identicalTo: self divergenceExample class.
-	self assert: debugger result type equals: self divergenceExample type
+	self assert: debugger result type equals: D3DivergenceFilter flow type.
+	
+	client get: 'divergences/state'.
+	self assert: client response statusLine equals: ZnStatusLine ok.
+	self
+		assert: debugger result class
+		identicalTo: self divergenceExample class.
+	self assert: debugger result type equals: D3DivergenceFilter state type.
+	
+	client get: 'divergences'.
+	self assert: client response statusLine equals: ZnStatusLine ok.
+	self
+		assert: debugger result class
+		identicalTo: self divergenceExample class.
+	self assert: debugger result type equals: D3DivergenceFilter all type.
+	
+	client get: 'divergences/any'.
+	self assert: client response statusLine equals: ZnStatusLine internalServerError
+	
+	
 ]
 
 { #category : 'tests' }
