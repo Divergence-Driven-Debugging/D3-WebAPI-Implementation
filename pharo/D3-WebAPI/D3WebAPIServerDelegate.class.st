@@ -67,7 +67,7 @@ D3WebAPIServerDelegate >> handleRequest: request [
 	prefixHandler := (self methodMap at: request method)
 		                 at: prefix
 		                 ifAbsent: [ ZnResponse badRequest: request uri ].
-request inspect.
+
 	^ prefixHandler isSymbol
 		  ifTrue: [ self perform: prefixHandler with: request ]
 		  ifFalse: [ prefixHandler value: request ]
