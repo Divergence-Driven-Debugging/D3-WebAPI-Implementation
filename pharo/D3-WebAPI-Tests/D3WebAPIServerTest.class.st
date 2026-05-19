@@ -106,7 +106,7 @@ D3WebAPIServerTest >> testDefaultDelegate [
 { #category : 'tests' }
 D3WebAPIServerTest >> testDivergencesRoute [
 
-	client get: 'divergences'; contents: self jsonDivergenceExample.
+	client get: 'divergences/flow'.
 
 	self assert: client response statusLine equals: ZnStatusLine ok.
 	self
