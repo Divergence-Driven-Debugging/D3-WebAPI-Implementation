@@ -15,6 +15,24 @@ Class {
 }
 
 { #category : 'accessing' }
+D3DivergenceFilter class >> all [
+
+	^ self new type: #all
+]
+
+{ #category : 'accessing' }
+D3DivergenceFilter class >> flow [
+
+	^ self new type: #flow
+]
+
+{ #category : 'accessing' }
+D3DivergenceFilter class >> state [
+
+	^ self new type: #state
+]
+
+{ #category : 'accessing' }
 D3DivergenceFilter >> type [
 
 	^ type
