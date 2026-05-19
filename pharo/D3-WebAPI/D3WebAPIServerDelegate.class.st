@@ -34,12 +34,19 @@ D3WebAPIServerDelegate >> debug: request [
 { #category : 'routes' }
 D3WebAPIServerDelegate >> divergences: request [
 
-	| divergenceFilter |
-	divergenceFilter := D3DataObjectReaderWriter fromJSON:
-		                    request contents.
+	| segments divergenceFilter |
+	segments := request uri segments.
+	segments removeFirst.
+
+	divergenceFilter := segments
+		                    ifEmpty: [ D3DivergenceFilter all ]
+		                    ifNotEmpty: [ :segs |
+		                    D3DivergenceFilter perform: segs first asSymbol ].
+
 	d3DebuggerBackEnd requestDivergences: divergenceFilter.
 
-	^ ZnResponse ok: (ZnEntity json: request contents)
+	^ ZnResponse ok:
+		  (ZnEntity json: (JacksonWriter serialize: divergenceFilter))
 ]
 
 { #category : 'resources' }
