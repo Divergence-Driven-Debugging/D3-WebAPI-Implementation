@@ -53,13 +53,13 @@ D3WebAPIServerTest >> divergenceExample [
 { #category : 'data examples' }
 D3WebAPIServerTest >> jsonDebugExample [
 
-	^ JacksonWriter serialize: self debugExample
+	^ self debugExample toJSON
 ]
 
 { #category : 'data examples' }
 D3WebAPIServerTest >> jsonDivergenceExample [
 
-	^ JacksonWriter serialize: self divergenceExample
+	^ self divergenceExample toJSON
 ]
 
 { #category : 'running' }
