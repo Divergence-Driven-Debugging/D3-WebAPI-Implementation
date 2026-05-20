@@ -24,8 +24,9 @@ D3WebAPIServerDelegate >> d3DebuggerBackEnd: anObject [
 { #category : 'routes' }
 D3WebAPIServerDelegate >> debug: request [
 
-	| debugConfiguration  |
-	debugConfiguration := D3DataObjectReaderWriter fromJSON: request contents.
+	| debugConfiguration |
+	debugConfiguration := D3DebugConfiguration new fromJSON:
+		                      request contents.
 	d3DebuggerBackEnd debugConfiguration: debugConfiguration.
 
 	^ ZnResponse ok: (ZnEntity json: request contents)
