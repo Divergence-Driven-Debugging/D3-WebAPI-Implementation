@@ -1,3 +1,6 @@
+"
+I am a trace of a stack frame, with a unique **id**, a **displayName** for the client and a string representing the frame's **sourceCode**.
+"
 Class {
 	#name : 'D3StackFrame',
 	#superclass : 'Object',

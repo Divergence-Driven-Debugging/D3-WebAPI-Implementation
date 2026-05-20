@@ -1,3 +1,6 @@
+"
+Flow divergences are specified by an **originalPosition** and a **modifiedPosition**, instances of `D3DivergencePosition`.
+"
 Class {
 	#name : 'D3FlowDivergence',
 	#superclass : 'D3AbstractDivergence',

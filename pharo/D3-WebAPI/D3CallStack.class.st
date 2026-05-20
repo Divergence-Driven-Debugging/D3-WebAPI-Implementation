@@ -1,3 +1,6 @@
+"
+I represent a call stack trace with a unique **id** and a list of **frames**, instances of `D3StackFrame`.
+"
 Class {
 	#name : 'D3CallStack',
 	#superclass : 'Object',

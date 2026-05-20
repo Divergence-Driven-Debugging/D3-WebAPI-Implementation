@@ -1,3 +1,6 @@
+"
+I hold **start** and **stop** indices of a control flow divergence in a call stack.
+"
 Class {
 	#name : 'D3DivergencePosition',
 	#superclass : 'Object',
