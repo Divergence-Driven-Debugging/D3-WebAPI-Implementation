@@ -15,18 +15,24 @@ Put baseline here.
 | /traces?version=v1 | Error | Retrieve the list of traces | Error | Error |
 | /traces/{version}/{id}/state | Error | Retrieve the state at a specific step | Error | Error |
 | /divergences | Error | Retrieve the list of divergences | Error | Error |
-| /divergences?type=flow | Error | Retrieve divergences filtered by flow type | Error | Error |
-| /divergences?type=state | Error | Retrieve divergences filtered by state type | Error | Error |
 | /divergences/{id} | Error | Retrieve the details of a divergence | Error | Error |
 | /query | Submit a complex query on traces | Error | Error | Error |
 
 ### API definition
 
-> **Start a debugging session**
+#### Start a differential debugging session
+ 
+> **HTTP** POST /debug
 > 
-> **HTTP** http:<area>//localhost:port/debug
+> **JSON** {"origin":{git-url}, "modified":{git-url}}
+
+#### Retrieve the list of divergences
+
+> **HTTP** GET /divergences
 > 
-> **JSON** {"@type":"D3DebugConfiguration", "origin":{git-url}, "modified":{git-url}}
+> **JSON** {"@type":"D3DivergenceFilter", "type":{"all"|"flow"|"state"}}
+
+Parameter type allows for filtering the divergences by type.
 
 # Supported Query Types
 
