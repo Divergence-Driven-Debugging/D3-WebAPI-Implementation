@@ -23,9 +23,9 @@ Class {
 		'classReference',
 		'objectReference'
 	],
-	#category : 'D3-WebAPI-data-model',
+	#category : 'D3-WebAPI-data-model-queries',
 	#package : 'D3-WebAPI',
-	#tag : 'data-model'
+	#tag : 'data-model-queries'
 }
 
 { #category : 'accessing' }

@@ -9,9 +9,9 @@ Class {
 	#instVars : [
 		'type'
 	],
-	#category : 'D3-WebAPI-data-model',
+	#category : 'D3-WebAPI-data-model-configuration',
 	#package : 'D3-WebAPI',
-	#tag : 'data-model'
+	#tag : 'data-model-configuration'
 }
 
 { #category : 'accessing' }

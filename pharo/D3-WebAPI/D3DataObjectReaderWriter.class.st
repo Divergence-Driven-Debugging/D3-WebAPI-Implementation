@@ -4,9 +4,9 @@ I read and write D3TDataObject user instances from/to JSON.
 Class {
 	#name : 'D3DataObjectReaderWriter',
 	#superclass : 'Object',
-	#category : 'D3-WebAPI-data-model',
+	#category : 'D3-WebAPI-utils',
 	#package : 'D3-WebAPI',
-	#tag : 'data-model'
+	#tag : 'utils'
 }
 
 { #category : 'instance creation' }

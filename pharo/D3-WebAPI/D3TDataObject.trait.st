@@ -5,9 +5,9 @@ I define what data objects should do:
 "
 Trait {
 	#name : 'D3TDataObject',
-	#category : 'D3-WebAPI-data-model',
+	#category : 'D3-WebAPI-utils',
 	#package : 'D3-WebAPI',
-	#tag : 'data-model'
+	#tag : 'utils'
 }
 
 { #category : 'initialization' }
