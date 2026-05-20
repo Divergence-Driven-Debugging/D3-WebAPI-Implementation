@@ -1,0 +1,14 @@
+"
+I hold metadata to pass server configuration to a client:
+- **language** is the programming language in which the debugged prorgram is written into
+"
+Class {
+	#name : 'D3DebugResponseMetaData',
+	#superclass : 'Object',
+	#instVars : [
+		'language'
+	],
+	#category : 'D3-WebAPI-backend-responses',
+	#package : 'D3-WebAPI',
+	#tag : 'backend-responses'
+}
