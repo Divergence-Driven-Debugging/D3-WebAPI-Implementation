@@ -53,7 +53,10 @@ D3WebAPIServerDelegate >> divergences: request [
 D3WebAPIServerDelegate >> getResources [
 
 	^ getResources ifNil: [
-		  getResources := { ('divergences' -> #divergences:) } asDictionary ]
+			  getResources := {
+				                  ('divergences' -> #divergences:).
+
+				                  ('traces' -> #traces) } asDictionary ]
 ]
 
 { #category : 'public' }
@@ -96,4 +99,21 @@ D3WebAPIServerDelegate >> postResources [
 
 	^ postResources ifNil: [
 		  postResources := { ('debug' -> #debug:) } asDictionary ]
+]
+
+{ #category : 'routes' }
+D3WebAPIServerDelegate >> traces: request [
+
+	| segments traceFilter |
+	segments := request uri segments.
+	self assert: segments size >= 2.
+	segments removeFirst.
+
+	traceFilter := D3TraceFilter new.
+	segments do:[:s| traceFilter ].
+
+	d3DebuggerBackEnd requestTraces: traceFilter.
+
+	^ ZnResponse ok:
+		  (ZnEntity json: (JacksonWriter serialize: traceFilter))
 ]
