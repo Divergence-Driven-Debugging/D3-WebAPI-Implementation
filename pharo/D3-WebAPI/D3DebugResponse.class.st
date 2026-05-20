@@ -9,6 +9,8 @@ I contain :
 Class {
 	#name : 'D3DebugResponse',
 	#superclass : 'Object',
+	#traits : 'D3TDataObject',
+	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
 		'divergences',
 		'v1',
