@@ -16,3 +16,9 @@ D3TDataObject >> readFromDictionary: aDictionary [
 	self class instVarNames do: [ :ivn |
 		self perform: ivn asSymbol asMutator with: (aDictionary at: ivn) ]
 ]
+
+{ #category : 'initialization' }
+D3TDataObject >> toJSON [
+
+	^ D3DataObjectReaderWriter toJSON: self
+]
