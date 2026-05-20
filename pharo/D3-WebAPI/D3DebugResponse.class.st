@@ -19,3 +19,51 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'backend-responses'
 }
+
+{ #category : 'accessing' }
+D3DebugResponse >> divergences [
+
+	^ divergences
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> divergences: anObject [
+
+	divergences := anObject
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> metadata [
+
+	^ metadata
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> metadata: anObject [
+
+	metadata := anObject
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> v1 [
+
+	^ v1
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> v1: anObject [
+
+	v1 := anObject
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> v2 [
+
+	^ v2
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> v2: anObject [
+
+	v2 := anObject
+]

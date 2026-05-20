@@ -12,3 +12,27 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'data-model-responses'
 }
+
+{ #category : 'accessing' }
+D3CallStack >> frames [
+
+	^ frames
+]
+
+{ #category : 'accessing' }
+D3CallStack >> frames: anObject [
+
+	frames := anObject
+]
+
+{ #category : 'accessing' }
+D3CallStack >> id [
+
+	^ id
+]
+
+{ #category : 'accessing' }
+D3CallStack >> id: anObject [
+
+	id := anObject
+]

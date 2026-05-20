@@ -13,3 +13,39 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'data-model-responses'
 }
+
+{ #category : 'accessing' }
+D3StateDivergence >> context [
+
+	^ context
+]
+
+{ #category : 'accessing' }
+D3StateDivergence >> context: anObject [
+
+	context := anObject
+]
+
+{ #category : 'accessing' }
+D3StateDivergence >> modifiedPosition [
+
+	^ modifiedPosition
+]
+
+{ #category : 'accessing' }
+D3StateDivergence >> modifiedPosition: anObject [
+
+	modifiedPosition := anObject
+]
+
+{ #category : 'accessing' }
+D3StateDivergence >> originalPosition [
+
+	^ originalPosition
+]
+
+{ #category : 'accessing' }
+D3StateDivergence >> originalPosition: anObject [
+
+	originalPosition := anObject
+]

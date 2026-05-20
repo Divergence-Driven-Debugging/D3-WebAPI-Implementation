@@ -12,3 +12,27 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'data-model-responses'
 }
+
+{ #category : 'accessing' }
+D3DivergencePosition >> start [
+
+	^ start
+]
+
+{ #category : 'accessing' }
+D3DivergencePosition >> start: anObject [
+
+	start := anObject
+]
+
+{ #category : 'accessing' }
+D3DivergencePosition >> stop [
+
+	^ stop
+]
+
+{ #category : 'accessing' }
+D3DivergencePosition >> stop: anObject [
+
+	stop := anObject
+]

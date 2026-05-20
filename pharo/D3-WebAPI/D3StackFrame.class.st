@@ -13,3 +13,39 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'data-model-responses'
 }
+
+{ #category : 'accessing' }
+D3StackFrame >> displayName [
+
+	^ displayName
+]
+
+{ #category : 'accessing' }
+D3StackFrame >> displayName: anObject [
+
+	displayName := anObject
+]
+
+{ #category : 'accessing' }
+D3StackFrame >> id [
+
+	^ id
+]
+
+{ #category : 'accessing' }
+D3StackFrame >> id: anObject [
+
+	id := anObject
+]
+
+{ #category : 'accessing' }
+D3StackFrame >> sourceCode [
+
+	^ sourceCode
+]
+
+{ #category : 'accessing' }
+D3StackFrame >> sourceCode: anObject [
+
+	sourceCode := anObject
+]

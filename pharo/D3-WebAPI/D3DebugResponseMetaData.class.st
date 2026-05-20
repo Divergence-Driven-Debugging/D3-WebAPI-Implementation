@@ -12,3 +12,15 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'backend-responses'
 }
+
+{ #category : 'accessing' }
+D3DebugResponseMetaData >> language [
+
+	^ language
+]
+
+{ #category : 'accessing' }
+D3DebugResponseMetaData >> language: anObject [
+
+	language := anObject
+]

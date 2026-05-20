@@ -12,3 +12,27 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'data-model-responses'
 }
+
+{ #category : 'accessing' }
+D3FlowDivergence >> modifiedPosition [
+
+	^ modifiedPosition
+]
+
+{ #category : 'accessing' }
+D3FlowDivergence >> modifiedPosition: anObject [
+
+	modifiedPosition := anObject
+]
+
+{ #category : 'accessing' }
+D3FlowDivergence >> originalPosition [
+
+	^ originalPosition
+]
+
+{ #category : 'accessing' }
+D3FlowDivergence >> originalPosition: anObject [
+
+	originalPosition := anObject
+]

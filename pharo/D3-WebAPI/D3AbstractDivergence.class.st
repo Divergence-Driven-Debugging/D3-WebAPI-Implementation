@@ -12,3 +12,27 @@ Class {
 	#package : 'D3-WebAPI',
 	#tag : 'data-model-responses'
 }
+
+{ #category : 'accessing' }
+D3AbstractDivergence >> displayName [
+
+	^ displayName
+]
+
+{ #category : 'accessing' }
+D3AbstractDivergence >> displayName: anObject [
+
+	displayName := anObject
+]
+
+{ #category : 'accessing' }
+D3AbstractDivergence >> id [
+
+	^ id
+]
+
+{ #category : 'accessing' }
+D3AbstractDivergence >> id: anObject [
+
+	id := anObject
+]
