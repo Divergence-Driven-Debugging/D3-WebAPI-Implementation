@@ -11,6 +11,13 @@ Trait {
 }
 
 { #category : 'initialization' }
+D3TDataObject >> fromJSON: aJSONString [
+
+	D3DataObjectReaderWriter readDataObject: self fromJSON: aJSONString.
+	^ self
+]
+
+{ #category : 'initialization' }
 D3TDataObject >> readFromDictionary: aDictionary [
 
 	self class instVarNames do: [ :ivn |
