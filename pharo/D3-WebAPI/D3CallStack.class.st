@@ -16,7 +16,7 @@ Class {
 { #category : 'accessing' }
 D3CallStack >> frames [
 
-	^ frames
+	^ frames ifNil: [ frames := OrderedCollection new ]
 ]
 
 { #category : 'accessing' }
