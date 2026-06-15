@@ -12,7 +12,8 @@ Class {
 	#traits : 'D3TDataObject',
 	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
-		'divergences',
+		'stateDivergences',
+		'flowDivergences',
 		'v1',
 		'v2',
 		'metadata'
@@ -23,15 +24,15 @@ Class {
 }
 
 { #category : 'accessing' }
-D3DebugResponse >> divergences [
+D3DebugResponse >> flowDivergences [
 
-	^ divergences
+	^ flowDivergences
 ]
 
 { #category : 'accessing' }
-D3DebugResponse >> divergences: anObject [
+D3DebugResponse >> flowDivergences: anObject [
 
-	divergences := anObject
+	flowDivergences := anObject
 ]
 
 { #category : 'accessing' }
@@ -44,6 +45,18 @@ D3DebugResponse >> metadata [
 D3DebugResponse >> metadata: anObject [
 
 	metadata := anObject
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> stateDivergences [
+
+	^ stateDivergences
+]
+
+{ #category : 'accessing' }
+D3DebugResponse >> stateDivergences: anObject [
+
+	stateDivergences := anObject
 ]
 
 { #category : 'accessing' }

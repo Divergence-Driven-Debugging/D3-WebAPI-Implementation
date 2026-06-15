@@ -14,7 +14,8 @@ Class {
 { #category : 'api' }
 D3WebAPIExampleDebugger >> debugConfiguration: aD3DebugConfiguration [
 
-	result := aD3DebugConfiguration
+	result := aD3DebugConfiguration.
+	^result
 ]
 
 { #category : 'api' }

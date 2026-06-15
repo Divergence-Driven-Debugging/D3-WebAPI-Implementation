@@ -27,9 +27,9 @@ D3WebAPIServerDelegate >> debug: request [
 	| debugConfiguration |
 	debugConfiguration := D3DebugConfiguration new fromJSON:
 		                      request contents.
-	d3DebuggerBackEnd debugConfiguration: debugConfiguration.
 
-	^ ZnResponse ok: (ZnEntity json: request contents)
+	^ ZnResponse ok: (ZnEntity json: (JacksonWriter serialize:
+				    (d3DebuggerBackEnd debugConfiguration: debugConfiguration)))
 ]
 
 { #category : 'routes' }
