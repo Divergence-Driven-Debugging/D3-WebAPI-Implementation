@@ -9,6 +9,7 @@ Class {
 	#traits : 'D3TDataObject',
 	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
+		'userId',
 		'origin',
 		'modified'
 	],
@@ -39,4 +40,16 @@ D3DebugConfiguration >> origin [
 D3DebugConfiguration >> origin: anObject [
 
 	origin := anObject
+]
+
+{ #category : 'accessing' }
+D3DebugConfiguration >> userId [
+
+	^ userId
+]
+
+{ #category : 'accessing' }
+D3DebugConfiguration >> userId: anObject [
+
+	userId := anObject
 ]

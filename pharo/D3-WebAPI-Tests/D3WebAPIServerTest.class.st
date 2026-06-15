@@ -37,6 +37,7 @@ D3WebAPIServerTest >> createServer [
 D3WebAPIServerTest >> debugExample [
 
 	^ D3DebugConfiguration new
+		  userId: 'id';
 		  origin: 'o';
 		  modified: 'm';
 		  yourself
@@ -86,6 +87,7 @@ D3WebAPIServerTest >> testDebugRoute [
 	client post: 'debug' contents: self jsonDebugExample.
 
 	self assert: client response statusLine equals: ZnStatusLine ok.
+	self assert: debugger result userId equals: self debugExample userId.
 	self
 		assert: debugger result class
 		identicalTo: self debugExample class.
