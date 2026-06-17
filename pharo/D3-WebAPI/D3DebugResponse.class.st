@@ -47,6 +47,21 @@ D3DebugResponse >> metadata: anObject [
 	metadata := anObject
 ]
 
+{ #category : 'initialization' }
+D3DebugResponse >> readFromDictionary: aDictionary [
+
+
+	self class instVarNames do: [ :ivn |
+		self perform: ivn asSymbol asMutator with: (aDictionary at: ivn) ].
+	flowDivergences := flowDivergences collect: [ :dic |
+		                   D3FlowDivergence new readFromDictionary: dic ].
+	stateDivergences := stateDivergences collect: [ :dic |
+		                    D3StateDivergence new readFromDictionary: dic ].
+	v1 := D3CallStack new readFromDictionary: v1.
+	v2 := D3CallStack new readFromDictionary: v2.
+	metadata := D3DebugResponseMetaData new readFromDictionary: metadata
+]
+
 { #category : 'accessing' }
 D3DebugResponse >> stateDivergences [
 

@@ -36,3 +36,11 @@ D3FlowDivergence >> originalPosition: anObject [
 
 	originalPosition := anObject
 ]
+
+{ #category : 'initialization' }
+D3FlowDivergence >> readFromDictionary: aDictionary [
+	super readFromDictionary: aDictionary.
+	originalPosition := D3DivergencePosition new readFromDictionary: originalPosition.
+	modifiedPosition := D3DivergencePosition new readFromDictionary: modifiedPosition.
+	
+]

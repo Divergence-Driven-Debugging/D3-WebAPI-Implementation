@@ -5,6 +5,8 @@ I hold metadata to pass server configuration to a client:
 Class {
 	#name : 'D3DebugResponseMetaData',
 	#superclass : 'Object',
+	#traits : 'D3TDataObject',
+	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
 		'language'
 	],

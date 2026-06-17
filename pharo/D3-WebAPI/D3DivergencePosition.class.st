@@ -4,6 +4,8 @@ I hold **start** and **stop** indices of a control flow divergence in a call sta
 Class {
 	#name : 'D3DivergencePosition',
 	#superclass : 'Object',
+	#traits : 'D3TDataObject',
+	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
 		'start',
 		'stop'

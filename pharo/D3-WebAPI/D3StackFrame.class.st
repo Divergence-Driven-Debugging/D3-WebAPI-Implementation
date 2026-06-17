@@ -4,6 +4,8 @@ I am a trace of a stack frame, with a unique **id**, a **displayName** for the c
 Class {
 	#name : 'D3StackFrame',
 	#superclass : 'Object',
+	#traits : 'D3TDataObject',
+	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
 		'id',
 		'displayName',

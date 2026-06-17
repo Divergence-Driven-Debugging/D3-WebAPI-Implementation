@@ -4,6 +4,8 @@ I represent a call stack trace with a unique **id** and a list of **frames**, in
 Class {
 	#name : 'D3CallStack',
 	#superclass : 'Object',
+	#traits : 'D3TDataObject',
+	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
 		'id',
 		'frames'
@@ -35,4 +37,13 @@ D3CallStack >> id [
 D3CallStack >> id: anObject [
 
 	id := anObject
+]
+
+{ #category : 'initialization' }
+D3CallStack >> readFromDictionary: aDictionary [
+
+	self class instVarNames do: [ :ivn |
+		self perform: ivn asSymbol asMutator with: (aDictionary at: ivn) ].
+	
+	frames := frames collect: [ :dic | D3StackFrame new readFromDictionary: dic ]
 ]

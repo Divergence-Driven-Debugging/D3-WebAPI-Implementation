@@ -4,6 +4,8 @@ I represent a divergence, with a **displayName** for the client and a unique **i
 Class {
 	#name : 'D3AbstractDivergence',
 	#superclass : 'Object',
+	#traits : 'D3TDataObject',
+	#classTraits : 'D3TDataObject classTrait',
 	#instVars : [
 		'id',
 		'displayName'
