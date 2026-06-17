@@ -55,6 +55,7 @@ D3WebAPIServerDelegate >> getResources [
 
 	^ getResources ifNil: [
 			  getResources := {
+				                  ('stack' -> #stack:).
 				                  ('divergences' -> #divergences:).
 
 				                  ('traces' -> #traces) } asDictionary ]
@@ -99,7 +100,31 @@ D3WebAPIServerDelegate >> methodMap [
 D3WebAPIServerDelegate >> postResources [
 
 	^ postResources ifNil: [
-		  postResources := { ('debug' -> #debug:) } asDictionary ]
+		  postResources := { ('experiment' -> #startDebug:) } asDictionary ]
+]
+
+{ #category : 'routes' }
+D3WebAPIServerDelegate >> stack: request [
+
+	| index debugResponse |
+	index := request uri query at: 'page'.
+	debugResponse := D3DebugResponse new.
+
+	d3DebuggerBackEnd requestFramePagesAt: index for: debugResponse.
+	self flag: 'if data empty => 204'.
+	^ ZnResponse ok:
+		  (ZnEntity json: (JacksonWriter serialize: debugResponse))
+]
+
+{ #category : 'routes' }
+D3WebAPIServerDelegate >> startDebug: request [
+
+	| debugConfiguration |
+	debugConfiguration := D3DebugConfiguration new fromJSON:
+		                      request contents.
+
+	^ ZnResponse ok: (ZnEntity json: (JacksonWriter serialize:
+				    (d3DebuggerBackEnd debugConfiguration: debugConfiguration)))
 ]
 
 { #category : 'routes' }
