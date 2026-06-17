@@ -46,8 +46,8 @@ D3TDebugger >> buildV1FramePages [
 ]
 
 { #category : 'pagination' }
-D3TDebugger >> buildVFramePages [
-	"Shou2ld return a dictionary whose keys are page numbers, each page contains a list of `self pageSize` elements."
+D3TDebugger >> buildV2FramePages [
+	"Should return a dictionary whose keys are page numbers, each page contains a list of `self pageSize` elements."
 
 	^ self explicitRequirement
 ]
