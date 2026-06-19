@@ -8,7 +8,8 @@ Trait {
 		'flowDivergencesPages',
 		'stateDivergencesPages',
 		'v1FramePages',
-		'v2FramePages'
+		'v2FramePages',
+		'debugStarted'
 	],
 	#category : 'D3-WebAPI-backend-requests',
 	#package : 'D3-WebAPI',
@@ -25,10 +26,10 @@ D3TDebugger >> buildFlowDivergencesPages [
 { #category : 'pagination' }
 D3TDebugger >> buildPages [
 
-	flowDivergencesPages := self buildFlowDivergencesPages.
-	stateDivergencesPages := self buildStateDivergencesPages.
-	v1FramePages := self buildV1FramePages.
-	v2FramePages := self buildV2FramePages.
+	self buildFlowDivergencesPages.
+	self buildStateDivergencesPages.
+	self buildV1FramePages.
+	self buildV2FramePages
 ]
 
 { #category : 'pagination' }
@@ -56,6 +57,17 @@ D3TDebugger >> buildV2FramePages [
 D3TDebugger >> debugConfiguration: aD3DebugConfiguration [
 
 	^ self explicitRequirement
+]
+
+{ #category : 'status' }
+D3TDebugger >> debugStarted [
+	^debugStarted ifNil:[debugStarted := false]
+]
+
+{ #category : 'accessing' }
+D3TDebugger >> debugStarted: anObject [
+
+	debugStarted := anObject
 ]
 
 { #category : 'pagination' }

@@ -35,6 +35,14 @@ D3DebugResponse >> flowDivergences: anObject [
 	flowDivergences := anObject
 ]
 
+{ #category : 'initialization' }
+D3DebugResponse >> initialize [ 
+	flowDivergences := OrderedCollection new.
+	stateDivergences := OrderedCollection new.
+	v1 := OrderedCollection new.
+	v2 := OrderedCollection new
+]
+
 { #category : 'accessing' }
 D3DebugResponse >> metadata [
 

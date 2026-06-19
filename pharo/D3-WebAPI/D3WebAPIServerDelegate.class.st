@@ -107,11 +107,11 @@ D3WebAPIServerDelegate >> postResources [
 D3WebAPIServerDelegate >> stack: request [
 
 	| index debugResponse |
-	index := request uri query at: 'page'.
+	index := (request uri query at: 'page') asNumber.
 	debugResponse := D3DebugResponse new.
-
 	d3DebuggerBackEnd requestFramePagesAt: index for: debugResponse.
 	self flag: 'if data empty => 204'.
+	debugResponse inspect.
 	^ ZnResponse ok:
 		  (ZnEntity json: (JacksonWriter serialize: debugResponse))
 ]

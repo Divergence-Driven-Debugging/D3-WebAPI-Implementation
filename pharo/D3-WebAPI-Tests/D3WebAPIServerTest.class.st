@@ -30,7 +30,7 @@ D3WebAPIServerTest >> createClient [
 D3WebAPIServerTest >> createServer [
 
 	server := D3WebAPIServer start.
-	server debugger: (debugger := D3WebAPIExampleDebugger new)
+	server debugger: (debugger := D3WebAPIExampleDebugger new buildPages; yourself)
 ]
 
 { #category : 'data examples' }
@@ -133,6 +133,25 @@ D3WebAPIServerTest >> testDivergencesRoute [
 	self assert: client response statusLine equals: ZnStatusLine internalServerError
 	
 	
+]
+
+{ #category : 'tests' }
+D3WebAPIServerTest >> testStackRoute [
+	
+	|response|
+	client get: 'stack?page=1'.
+	self halt.
+	response := D3DebugResponse new readFromDictionary: (STONJSON fromString: client response contents).
+
+	self assert: client response statusLine equals: ZnStatusLine ok.
+	self assert: debugger result userId equals: self debugExample userId.
+	self
+		assert: debugger result class
+		identicalTo: self debugExample class.
+	self assert: debugger result origin equals: self debugExample origin.
+	self
+		assert: debugger result modified
+		equals: self debugExample modified
 ]
 
 { #category : 'tests' }
