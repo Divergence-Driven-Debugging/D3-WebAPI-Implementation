@@ -113,7 +113,7 @@ D3WebAPIServerDelegate >> stack: request [
 	self flag: 'if data empty => 204'.
 	debugResponse inspect.
 	^ ZnResponse ok:
-		  (ZnEntity json: (JacksonWriter serialize: debugResponse))
+		  (ZnEntity json: (STONJSON toString:  debugResponse))
 ]
 
 { #category : 'routes' }
