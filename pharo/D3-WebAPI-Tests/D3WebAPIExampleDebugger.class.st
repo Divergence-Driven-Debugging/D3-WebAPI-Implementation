@@ -33,13 +33,13 @@ D3WebAPIExampleDebugger >> buildPagesIn: aDictionary from: collection [
 	"Should return a dictionary whose keys are page numbers, each page contains a list of `self pageSize` elements."
 
 	| nbPages current index |
-	nbPages := collection size / 500.
+	nbPages := (collection size / 500) max: 1.
 	current := 0.
 	index := 1.
 	nbPages timesRepeat: [
 			aDictionary
 				at: index
-				put: (collection copyFrom: current + 1 to: current + 500).
+				put: (collection copyFrom: current + 1 to: ((current + 500) min: collection size) ).
 
 			current := current + 500.
 			index := index + 1 ]
