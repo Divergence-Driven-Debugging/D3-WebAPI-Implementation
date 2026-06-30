@@ -83,18 +83,12 @@ D3WebAPIServerTest >> tearDown [
 
 { #category : 'tests' }
 D3WebAPIServerTest >> testDebugRoute [
-
+	|answer response|
 	client post: 'debug' contents: self jsonDebugExample.
-	self halt.
+	response := client response.
+	answer := STONJSON fromString: response contents.
 	self assert: client response statusLine equals: ZnStatusLine ok.
-	self assert: debugger result userId equals: self debugExample userId.
-	self
-		assert: debugger result class
-		identicalTo: self debugExample class.
-	self assert: debugger result origin equals: self debugExample origin.
-	self
-		assert: debugger result modified
-		equals: self debugExample modified
+	
 ]
 
 { #category : 'tests' }

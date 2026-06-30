@@ -29,6 +29,14 @@ D3WebAPIExampleDebugger >> buildFlowDivergencesPages [
 ]
 
 { #category : 'pagination' }
+D3WebAPIExampleDebugger >> buildMetadata [
+
+	^ D3DebugResponseMetaData new
+		  language: #python;
+		  yourself
+]
+
+{ #category : 'pagination' }
 D3WebAPIExampleDebugger >> buildPagesIn: aDictionary from: collection [
 	"Should return a dictionary whose keys are page numbers, each page contains a list of `self pageSize` elements."
 
@@ -78,6 +86,7 @@ D3WebAPIExampleDebugger >> debugConfiguration: aD3DebugConfiguration [
 	self requestFramePagesAt: 1 for: result.
 	self requestFlowDivergencesPagesAt: 1 for: result.
 	self requestStateDivergencesPagesAt: 1 for: result.
+	result metadata: self buildMetadata.
 	^ result
 ]
 
