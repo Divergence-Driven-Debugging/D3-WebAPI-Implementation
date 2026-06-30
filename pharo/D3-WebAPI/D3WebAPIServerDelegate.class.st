@@ -25,9 +25,10 @@ D3WebAPIServerDelegate >> d3DebuggerBackEnd: anObject [
 D3WebAPIServerDelegate >> debug: request [
 
 	| debugConfiguration |
+	
 	debugConfiguration := D3DebugConfiguration new fromJSON:
 		                      request contents.
-
+	debugConfiguration inspect.
 	^ ZnResponse ok: (ZnEntity json: (JacksonWriter serialize:
 				    (d3DebuggerBackEnd debugConfiguration: debugConfiguration)))
 ]
@@ -65,6 +66,7 @@ D3WebAPIServerDelegate >> getResources [
 D3WebAPIServerDelegate >> handleRequest: request [
 
 	| prefix prefixHandler |
+	
 	prefix := request uri isSlash
 		          ifTrue: [ prefixMap at: '/' ifAbsent: [ nil ] ]
 		          ifFalse: [ request uri firstPathSegment ].
@@ -72,7 +74,7 @@ D3WebAPIServerDelegate >> handleRequest: request [
 	prefixHandler := (self methodMap at: request method)
 		                 at: prefix
 		                 ifAbsent: [ ZnResponse badRequest: request uri ].
-
+	
 	^ prefixHandler isSymbol
 		  ifTrue: [ self perform: prefixHandler with: request ]
 		  ifFalse: [ prefixHandler value: request ]
@@ -100,7 +102,7 @@ D3WebAPIServerDelegate >> methodMap [
 D3WebAPIServerDelegate >> postResources [
 
 	^ postResources ifNil: [
-		  postResources := { ('experiment' -> #startDebug:) } asDictionary ]
+		  postResources := { ('debug' -> #debug:) } asDictionary ]
 ]
 
 { #category : 'routes' }
@@ -114,17 +116,6 @@ D3WebAPIServerDelegate >> stack: request [
 	debugResponse inspect.
 	^ ZnResponse ok:
 		  (ZnEntity json: (STONJSON toString:  debugResponse))
-]
-
-{ #category : 'routes' }
-D3WebAPIServerDelegate >> startDebug: request [
-
-	| debugConfiguration |
-	debugConfiguration := D3DebugConfiguration new fromJSON:
-		                      request contents.
-
-	^ ZnResponse ok: (ZnEntity json: (JacksonWriter serialize:
-				    (d3DebuggerBackEnd debugConfiguration: debugConfiguration)))
 ]
 
 { #category : 'routes' }
