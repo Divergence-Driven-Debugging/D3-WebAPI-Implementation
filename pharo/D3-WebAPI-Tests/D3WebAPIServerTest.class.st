@@ -85,7 +85,7 @@ D3WebAPIServerTest >> tearDown [
 D3WebAPIServerTest >> testDebugRoute [
 
 	client post: 'debug' contents: self jsonDebugExample.
-
+	self halt.
 	self assert: client response statusLine equals: ZnStatusLine ok.
 	self assert: debugger result userId equals: self debugExample userId.
 	self
@@ -137,11 +137,12 @@ D3WebAPIServerTest >> testDivergencesRoute [
 
 { #category : 'tests' }
 D3WebAPIServerTest >> testStackRoute [
-	
-	|response|
+
+	| response |
 	client get: 'stack?page=1'.
-	self halt.
-	response := D3DebugResponse new readFromDictionary: (STONJSON fromString: client response contents).
+
+	response := D3DebugResponse new readFromDictionary:
+		            (STONJSON fromString: client response contents).
 
 	self assert: client response statusLine equals: ZnStatusLine ok.
 	self assert: debugger result userId equals: self debugExample userId.

@@ -74,13 +74,11 @@ D3WebAPIExampleDebugger >> buildV2FramePages [
 { #category : 'api' }
 D3WebAPIExampleDebugger >> debugConfiguration: aD3DebugConfiguration [
 
-	|response|
-	result := aD3DebugConfiguration.
-	response := D3DebugResponse new.
-	self requestFramePagesAt: 1 for: response.
-	self requestFlowDivergencesPagesAt: 1 for: response.
-	self requestStateDivergencesPagesAt: 1 for: response.
-	^ response
+	result := D3DebugResponse new.
+	self requestFramePagesAt: 1 for: result.
+	self requestFlowDivergencesPagesAt: 1 for: result.
+	self requestStateDivergencesPagesAt: 1 for: result.
+	^ result
 ]
 
 { #category : 'accessing' }
