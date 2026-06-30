@@ -49,3 +49,11 @@ D3StateDivergence >> originalPosition: anObject [
 
 	originalPosition := anObject
 ]
+
+{ #category : 'initialization' }
+D3StateDivergence >> readFromDictionary: aDictionary [
+
+	super readFromDictionary: aDictionary.
+	originalPosition := aDictionary at: #originalPosition.
+	modifiedPosition := aDictionary at: #modifiedPosition
+]

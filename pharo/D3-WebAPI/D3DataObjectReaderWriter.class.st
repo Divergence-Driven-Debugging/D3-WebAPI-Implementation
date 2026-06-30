@@ -22,7 +22,7 @@ D3DataObjectReaderWriter class >> fromJSON: aJsonString [
 { #category : 'instance creation' }
 D3DataObjectReaderWriter class >> readDataObject: aD3DataObject fromJSON: aJsonString [
 
-	aD3DataObject readFromDictionary: (STON fromString: aJsonString)
+	aD3DataObject readFromDictionary: (STONJSON fromString: aJsonString)
 ]
 
 { #category : 'instance creation' }
