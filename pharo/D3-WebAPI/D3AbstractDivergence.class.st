@@ -42,6 +42,6 @@ D3AbstractDivergence >> id: anObject [
 { #category : 'initialization' }
 D3AbstractDivergence >> readFromDictionary: aDictionary [
 
-	id := aDictionary at: #id.
-	displayName := aDictionary at: #displayName
+	id := aDictionary at: #id ifAbsent: [nil].
+	displayName := aDictionary at: #displayName ifAbsent: [nil].
 ]

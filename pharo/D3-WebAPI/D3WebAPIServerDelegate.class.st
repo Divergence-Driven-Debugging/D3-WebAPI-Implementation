@@ -111,9 +111,7 @@ D3WebAPIServerDelegate >> stack: request [
 	debugResponse := D3DebugResponse new.
 	d3DebuggerBackEnd requestFramePagesAt: index for: debugResponse.
 	self flag: 'if data empty => 204'.
-	debugResponse inspect.
-	^ ZnResponse ok:
-		  (ZnEntity json: (STONJSON toString:  debugResponse))
+	^ ZnResponse ok: (ZnEntity json: (JacksonWriter serialize: debugResponse))
 ]
 
 { #category : 'routes' }
