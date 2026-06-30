@@ -25,10 +25,8 @@ D3WebAPIServerDelegate >> d3DebuggerBackEnd: anObject [
 D3WebAPIServerDelegate >> debug: request [
 
 	| debugConfiguration |
-	
 	debugConfiguration := D3DebugConfiguration new fromJSON:
 		                      request contents.
-	debugConfiguration inspect.
 	^ ZnResponse ok: (ZnEntity json: (JacksonWriter serialize:
 				    (d3DebuggerBackEnd debugConfiguration: debugConfiguration)))
 ]

@@ -24,6 +24,13 @@ D3TDebugger >> buildFlowDivergencesPages [
 ]
 
 { #category : 'pagination' }
+D3TDebugger >> buildMetadata [
+	"Should return a D3DebugResponseMetaData"
+
+	^ self explicitRequirement
+]
+
+{ #category : 'pagination' }
 D3TDebugger >> buildPages [
 
 	self buildFlowDivergencesPages.
