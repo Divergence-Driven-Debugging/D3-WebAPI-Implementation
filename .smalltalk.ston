@@ -1,7 +1,7 @@
 SmalltalkCISpec {
   #loading : [
     SCIMetacelloLoadSpec {
-      #baseline : 'D3Web-API'
+      #baseline : 'pharo/D3WebAPI'
     }
   ]
 }
